@@ -1,884 +1,252 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-    content="FantasyWorld: Geometry-Consistent World Modeling via Unified Video and 3D Prediction">
-  <meta name="keywords" content="Video Generation, Diffusion Models, World Models">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- More research下拉菜单 开始 -->
-  <div
-    style="width:100%; display: flex; justify-content: center; align-items: center; margin-top: 20px; position: relative; z-index: 100;">
-    <div style="position: relative; display:inline-block;">
-      <button id="moreResearchBtn"
-        style="background-color: #fff; color: #333; padding: 10px 24px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer;">
-        More research ▼
-      </button>
-      <div id="moreResearchDropdown"
-        style="display: none; position: absolute; left: 0; top: 110%; background: #fff; border: 1px solid #ccc; border-radius: 5px; box-shadow:0 6px 12px rgba(0,0,0,0.1); min-width: 180px; z-index: 999;">
-      </div>
-    </div>
-  </div>
-  <!-- More research下拉菜单 结束 -->
-
-  <title>FantasyWorld: Geometry-Consistent World Modeling via Unified Video and 3D Prediction</title>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <title>FantasyWorld — Geometry-Consistent World Modeling via Unified Video and 3D Prediction</title>
+  <meta name="description" content="Explore camera-controlled videos and 3D point clouds from FantasyWorld, an ICLR 2026 project from AMAP and BUPT.">
+  <meta name="theme-color" content="#060b11">
+  <meta property="og:title" content="FantasyWorld | ICLR 2026">
+  <meta property="og:description" content="Geometry-Consistent World Modeling via Unified Video and 3D Prediction">
+  <meta property="og:image" content="https://fantasy-amap.github.io/fantasy-world/static/img/posters/film.jpg">
+  <link rel="icon" href="./static/img/fantasy.svg">
+  <link rel="preload" href="./static/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script defer src="./static/vendor/hls.js-1.7.4/hls.min.js"></script>
+  <script type="module" src="./static/js/index.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-PYVRSFMDRL');
   </script>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
 </head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.87l13 8a1 1 0 0 1 0 1.74l-13 8A1 1 0 0 1 6 20Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.25.8-.56v-2.18c-3.26.7-3.95-1.38-3.95-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.06-.73.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.8 2.74 1.28 3.41.98.1-.76.41-1.27.75-1.56-2.6-.3-5.34-1.3-5.34-5.8 0-1.28.46-2.32 1.21-3.14-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.22 1.2a11.1 11.1 0 0 1 5.86 0c2.23-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1.75.82 1.21 1.86 1.21 3.14 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.18v3.2c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6"/>
+    </symbol>
+  </svg>
+  <header class="wrap mast">
+    <a class="brand" href="https://fantasy-amap.github.io/"><img src="./static/img/fantasy.svg" alt="" width="40" height="40">Fantasy <span>AIGC</span></a>
+    <nav id="navigation" aria-label="Project">
+      <a href="#scenes">Scenes</a>
+      <a href="#comparison">Comparison</a>
+      <a href="#method">Method</a>
+      <a href="#models">Models</a>
+      <a href="#BibTeX">Citation</a>
+    </nav>
+    <a class="github" href="https://github.com/Fantasy-AMAP/fantasy-world"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button id="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+  </header>
 
-<body>
-  <section class="hero-transparent hero-landing">
-    <div class="container is-max-desktop hero-shell">
-      <div class="hero-stack has-text-centered">
-        <h1 class="title is-1 publication-title hero-title">FantasyWorld</h1>
-        <p class="subtitle hero-subtitle">Geometry-Consistent World Modeling via Unified Video and 3D Prediction</p>
-
-        <div class="publication-authors">
-          <div class="hero-authors">
-            <span class="author-block">Yixiang Dai<sup>1*§</sup></span>
-            <span class="author-block"><a href="https://frankjiang.github.io/" target="_blank">Fan
-                Jiang</a><sup>1*†‡</sup></span>
-            <span class="author-block">Chiyu Wang<sup>1*</sup></span>
-          </div>
-          <div class="hero-authors">
-            <span class="author-block">Mu Xu<sup>1</sup></span>
-            <span class="author-block">YongGang Qi<sup>2‡</sup></span>
-          </div>
+  <main>
+    <section class="hero wrap" aria-labelledby="project">
+      <div class="intro">
+        <a class="venue" href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/a9500ba57161026d7f3f17f9f88d9a90-Abstract-Conference.html">ICLR 2026</a>
+        <h1 id="project">FantasyWorld</h1>
+        <p>Geometry-Consistent World Modeling<br> via Unified Video and 3D Prediction</p>
+        <div class="actions">
+          <button type="button" id="watch-film" class="button primary"><svg aria-hidden="true"><use href="#play"/></svg>Watch video <span>1:30</span></button>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/a9500ba57161026d7f3f17f9f88d9a90-Paper-Conference.pdf" class="button"><svg aria-hidden="true"><use href="#file"/></svg>Read paper</a>
         </div>
-
-        <div class="publication-authors hero-affiliations">
-          <span class="author-block"><sup>1</sup>AMAP, Alibaba Group</span>
-          <span class="author-block"><sup>2</sup>Beijing University of Posts and Telecommunications</span>
-        </div>
-
-        <div class="publication-authors hero-notes">
-          <span class="author-block"><sup>*</sup>Equal contribution</span>
-          <span class="author-block"><sup>†</sup>Project leader</span>
-          <span class="author-block"><sup>‡</sup>Corresponding author</span>
-          <span class="author-block"><sup>§</sup>Work done during internship at AMAP, Alibaba Group</span>
-        </div>
-
-        <div class="publication-links">
-          <!-- PDF Link. -->
-          <span class="link-block">
-            <a href="https://arxiv.org/abs/2509.21657" class="external-link button is-normal is-rounded is-dark">
-              <span class="icon">
-                <i class="fas fa-file-pdf"></i>
-              </span>
-              <span>ICLR 2026</span>
-            </a>
-          </span>
-          <span class="link-block">
-            <a href="https://arxiv.org/abs/2509.21657" class="external-link button is-normal is-rounded is-dark">
-              <span class="icon">
-                <i class="ai ai-arxiv"></i>
-              </span>
-              <span>arXiv</span>
-            </a>
-          </span>
-          <!-- Code Link. -->
-          <span class="link-block">
-            <a href="https://github.com/Fantasy-AMAP/fantasy-world"
-              class="external-link button is-normal is-rounded is-dark">
-              <span class="icon">
-                <i class="fab fa-github"></i>
-              </span>
-              <span>Code</span>
-            </a>
-          </span>
-          <!-- Weights Link. -->
-          <span class="link-block">
-            <a href="https://huggingface.co/acvlab/FantasyWorld-Wan2.1-I2V-14B-480P"
-              class="external-link button is-normal is-rounded is-dark" target="_blank">
-              <span class="icon">
-                <img class="brand-icon" src="./static/img/huggingface.svg" alt="HuggingFace">
-              </span>
-              <span>Wan2.1</span>
-            </a>
-          </span>
-          <span class="link-block">
-            <a href="https://huggingface.co/acvlab/FantasyWorld-Wan2.2-Fun-A14B-Control-Camera"
-              class="external-link button is-normal is-rounded is-dark" target="_blank">
-              <span class="icon">
-                <img class="brand-icon" src="./static/img/huggingface.svg" alt="HuggingFace">
-              </span>
-              <span>Wan2.2</span>
-            </a>
-          </span>
-          <span class="link-block">
-            <a href="https://modelscope.cn/models/amap_cvlab/FantasyWorld-Wan2.1-I2V-14B-480P"
-              class="external-link button is-normal is-rounded is-dark" target="_blank">
-              <span class="icon">
-                <img class="brand-icon" src="./static/img/modelscope.svg" alt="ModelScope">
-              </span>
-              <span>Wan2.1</span>
-            </a>
-          </span>
-          <span class="link-block">
-            <a href="https://modelscope.cn/models/amap_cvlab/FantasyWorld-Wan2.2-Fun-A14B-Control-Camera"
-              class="external-link button is-normal is-rounded is-dark" target="_blank">
-              <span class="icon">
-                <img class="brand-icon" src="./static/img/modelscope.svg" alt="ModelScope">
-              </span>
-              <span>Wan2.2</span>
-            </a>
-          </span>
-        </div>
-
+        <a class="follow-up" href="https://amap-cvlab.github.io/ABot-World/" target="_blank" rel="noopener">
+          <img src="./static/img/abot-world.png" width="38" height="38" alt="">
+          <span><strong>ABot-World-0.5 <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+            Our follow-up on real-time physical interaction</span>
+        </a>
+      </div>
+      <figure class="projection">
+        <canvas width="1680" height="1050" aria-label="A stylized preview of the neon alley point cloud"></canvas>
+        <input aria-label="Scrub through the neon alley reconstruction" type="range" min="0" max="80" value="62">
+        <figcaption>
+          <svg viewBox="0 0 28 18" aria-hidden="true"><path d="M4 13C-7 4 31 4 24 12Q22 15 11 15m3-3-4 3 4 3"/><path d="m10 4 4-2 4 2v5l-4 2-4-2zM10 4l4 2 4-2m-4 2v5"/></svg>
+          <span>Drag to change view</span>
+        </figcaption>
+      </figure>
+    </section>
+    <div class="wrap credits">
+      <div class="authors">
+        <span>Yixiang Dai<sup>1*§</sup></span>
+        <span><a href="https://frankjiang.github.io/">Fan Jiang</a><sup>1*†‡</sup></span>
+        <span>Chiyu Wang<sup>1*</sup></span>
+        <span>Mu Xu<sup>1</sup></span>
+        <span>Yonggang Qi<sup>2‡</sup></span>
+      </div>
+      <div class="institutions">
+        <span><sup>1</sup> AMAP, Alibaba Group</span>
+        <span><sup>2</sup> Beijing University of Posts and Telecommunications</span>
+      </div>
+      <div class="notes">
+        <span>* Equal contribution</span><span>† Project leader</span><span>‡ Corresponding author</span><span>§ Work done during an internship at AMAP</span>
       </div>
     </div>
-    </div>
-    </div>
-  </section>
-
-  <section class="section section-intro">
-    <div class="container is-max-desktop">
-      <video class="video-player" autoplay muted loop playsinline>
-        <source src="./assets/fantasyworld/FantasyWorld-1.0-480p.mp4" type="video/mp4">
-      </video>
-      <div class="columns is-vcentered columns-offset-lg">
-        <div class="column is-full-width">
-          <div class="content has-text-justified">
-            <p>
-              High-quality 3D world models are pivotal for embodied intelligence and Artificial General Intelligence
-              (AGI), underpinning applications such as AR/VR content creation and robotic navigation. Despite the
-              established strong imaginative priors, current video foundation models lack explicit 3D grounding
-              capabilities, thus being limited in both spatial consistency and their utility for downstream 3D reasoning
-              tasks. In this work, we present FantasyWorld, a geometry-enhanced framework that augments frozen video
-              foundation models with a trainable geometric branch, enabling joint modeling of video latents and an
-              implicit 3D field in a single forward pass. Our approach introduces cross-branch supervision, where
-              geometry cues guide video generation and video priors regularize 3D prediction, thus yielding consistent
-              and generalizable 3D-aware video representations. Notably, the resulting latents from the geometric branch
-              can potentially serve as versatile representations for downstream 3D tasks such as novel view synthesis
-              and navigation, without requiring per-scene optimization or fine-tuning. Extensive experiments show that
-              FantasyWorld effectively bridges video imagination and 3D perception, outperforming recent
-              geometry-consistent baselines in multi-view coherence and style consistency. Ablation studies further
-              confirm that these gains stem from the unified backbone and cross-branch information exchange.
-            </p>
-          </div>
+    <section class="wrap section" id="scenes">
+      <div class="heading">
+        <h2>Video and 3D geometry</h2>
+        <p>Given an image, a text prompt and a camera path, FantasyWorld predicts video and 3D geometry together. Pick a scene to follow the camera and inspect the corresponding point cloud.</p>
+      </div>
+      <div class="strip" role="group" aria-label="Choose a scene"></div>
+      <div id="pair" class="pair">
+        <figure>
+          <video muted playsinline loop preload="none" aria-label="Generated video"></video>
+          <figcaption>Generated video</figcaption>
+        </figure>
+        <figure>
+          <video muted playsinline loop preload="none" aria-label="Point cloud"></video>
+          <figcaption>Point cloud</figcaption>
+        </figure>
+        <div class="transport">
+          <button type="button" id="toggle" aria-label="Play both">
+            <svg class="play-icon" aria-hidden="true"><use href="#play"/></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <input aria-label="Scene playback position" type="range" min="0" max="8.1" step="0.01" value="0">
+          <output>0:00 / 0:08</output>
+          <button type="button" id="enlarge" aria-label="Toggle full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+          </button>
         </div>
       </div>
-    </div>
-  </section>
-
-
-  <section class="section">
-    <div class="container is-max-desktop section-title-tight">
-      <h2 class="title is-3">Overview</h2>
-      <div class="container container-wide">
-        <img class="overview-image" src="./assets/overview.png" alt="Full Body">
+      <p class="status" role="status"></p>
+      <div class="heading minor">
+        <h3>Large camera movements</h3>
+        <p>Watch the camera turn through an interior or sweep across a skyline. These clips include rotations of up to 180°.</p>
       </div>
-      <div class="columns is-vcentered columns-offset-md">
-        <div class="column is-full-width">
-          <div class="content has-text-justified">
-            <p>
-              FantasyWorld is a unified feed-forward model for joint video and 3D scene generation. The front end
-              employs
-              Preconditioning Blocks (PCBs) that reuse the frozen WanDiT denoiser to supply partially denoised latents,
-              ensuring the geometry pathway operates on meaningful features rather than pure noise. The backbone then
-              consists of stacked Integrated Reconstruction and Generation (IRG) Blocks, which iteratively refine video
-              latents and geometry features under multimodal conditioning. Each IRG block contains an asymmetric
-              dual-branch structure: an Imagination Prior Branch for appearance synthesis and a Geometry-Consistent
-              Branch for explicit 3D reasoning, coupled through lightweight adapters and cross attention.
-            </p>
-          </div>
+      <div class="views"></div>
+    </section>
+
+    <section class="wrap section" id="comparison">
+      <div class="heading">
+        <h2>Method comparison</h2>
+        <p>Compare the same starting scene across methods. Switch to point clouds to inspect the reconstructed surfaces. The clips play at their original speeds and vary in length.</p>
+      </div>
+      <div class="filters">
+        <label>Scene
+          <select id="example"><option value="3">Neon alley</option><option value="1">Open kitchen</option></select>
+        </label>
+        <label>View
+          <select id="mode"><option value="video">Video</option><option value="pc">Point cloud</option></select>
+        </label>
+        <label>Compare with
+          <select id="baseline"><option>AETHER</option><option>Voyager</option><option>Uni3C</option><option>WonderWorld</option></select>
+        </label>
+      </div>
+      <div class="pair comparison">
+        <figure>
+          <video muted controls loop playsinline preload="none" aria-label="FantasyWorld"></video>
+          <figcaption>FantasyWorld</figcaption>
+        </figure>
+        <figure>
+          <video muted controls loop playsinline preload="none"></video>
+          <figcaption id="baseline-label">AETHER</figcaption>
+        </figure>
+      </div>
+      <p class="status" role="status"></p>
+      <p class="note">In <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/a9500ba57161026d7f3f17f9f88d9a90-Paper-Conference.pdf#page=9">Figure 5</a>, the authors use VGGT to reconstruct point clouds from each method’s generated frames. WonderWorld is available in the video view only.</p>
+    </section>
+
+    <section class="wrap section" id="method">
+      <div class="heading">
+        <h2>Inside FantasyWorld</h2>
+        <p>A frozen Wan video model supplies features to a trainable geometry branch. The two branches exchange information through bidirectional cross-attention, so scene structure guides the video as it forms.</p>
+      </div>
+      <figure class="architecture">
+        <button type="button" class="diagram-open" aria-label="Enlarge architecture diagram" aria-haspopup="dialog" aria-controls="diagram">
+          <img src="./assets/overview.png" width="2220" height="1338" loading="lazy" alt="Preconditioning blocks partly denoise the video latents. Integrated Reconstruction and Generation blocks couple the video and geometry branches. The model decodes frames, camera poses, depth maps and point maps.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+        </button>
+        <figcaption>Preconditioning blocks partially denoise the video latents before the two branches interact. Separate heads then predict camera poses, depth maps and 3D point maps.</figcaption>
+      </figure>
+      <div class="ablation">
+        <div>
+          <h3>Does geometry help?</h3>
+          <p>Removing the geometry branch and its cross-attention lowers mean 3D consistency in both camera-motion settings. Higher scores indicate more consistent views.</p>
+          <a class="text-link" href="https://proceedings.iclr.cc/paper_files/paper/2026/file/a9500ba57161026d7f3f17f9f88d9a90-Paper-Conference.pdf#page=8">WorldScore results in Table 1 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
+        <table>
+          <caption>3D consistency, mean ± standard deviation</caption>
+          <thead><tr><th scope="col">Camera motion</th><th scope="col">Without 3D</th><th scope="col">Full model</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Small</th><td>79.77 ± 16.06</td><td>83.31 ± 14.24</td></tr>
+            <tr><th scope="row">Large</th><td>72.06 ± 20.14</td><td>74.83 ± 16.31</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="video-container">
-        <iframe src="https://www.youtube.com/embed/_gLKZL5ytEo" title="YouTube video player" frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen></iframe>
+      <p class="note">Small motion uses 1,000 photorealistic samples from WorldScore Static. Large motion uses 100 curated cases with camera rotations of up to 90°.</p>
+    </section>
+
+    <section class="wrap section" id="models">
+      <div class="heading">
+        <h2>Model weights</h2>
+        <p>Each release pairs a FantasyWorld checkpoint with its corresponding Wan base model. The <a href="https://github.com/Fantasy-AMAP/fantasy-world#-quickstart">quickstart</a> includes both downloads and inference commands.</p>
       </div>
-    </div>
-
-  </section>
-
-  <section class="section">
-    <div class="hero-body">
-      <div class="container is-max-desktop section-title-flat">
-        <h2 class="title is-3">Our Results</h2>
-      </div>
-    </div>
-    <div class="container is-max-desktop">
-      <div class="hero-body section-body-tight">
-        <div class="container container-wide">
-          <div id="results-carousel" class="results-carousel results-offset-tight">
-            <div class="prompt-wrap">
-              <!-- <video poster="" controls muted loop playsinline> -->
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/video_1.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-            <div class="prompt-wrap">
-              <!-- <video poster="" controls muted loop playsinline> -->
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/pc_1.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-            <div class="prompt-wrap">
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/video_2.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-            <div class="prompt-wrap">
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/pc_2.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-
-            <div class="prompt-wrap">
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/video_5.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-            <div class="prompt-wrap">
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/pc_5.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-            <div class="prompt-wrap">
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/video_6.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-            <div class="prompt-wrap">
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/pc_6.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-
-            <div class="prompt-wrap">
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/video_8.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-            <div class="prompt-wrap">
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/pc_8.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-            <div class="prompt-wrap">
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/video_9.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-            <div class="prompt-wrap">
-              <video poster="" autoplay controls muted loop playsinline>
-                <source src="./assets/fantasyworld/pc_9.mp4" type="video/mp4">
-              </video>
-              <div class="prompt"></div>
-            </div>
-          </div>
+      <div class="release">
+        <div><h3>Wan2.1 <span>I2V-14B-480P</span></h3><p>The original configuration for reproducing the paper.</p></div>
+        <div class="downloads">
+          <a href="https://huggingface.co/acvlab/FantasyWorld-Wan2.1-I2V-14B-480P"><img src="./static/img/huggingface.svg" alt=""> Hugging Face</a>
+          <a href="https://modelscope.cn/models/amap_cvlab/FantasyWorld-Wan2.1-I2V-14B-480P"><img src="./static/img/modelscope.svg" alt=""> ModelScope</a>
         </div>
       </div>
-  </section>
-
-  <section class="section">
-    <div class="hero-body">
-      <div class="container is-max-desktop section-title-tight">
-        <h2 class="title is-3">Comparison</h2>
-        <p> Our experiments show that the generated videos not only maintain strong visual realism but also achieve
-          higher multi-view coherence and improved geometric fidelity compared to existing methods. </p>
+      <div class="release">
+        <div><h3>Wan2.2 <span>Fun-A14B-Control-Camera</span></h3><p>A newer backbone with higher resolution and optional end-frame conditioning.</p></div>
+        <div class="downloads">
+          <a href="https://huggingface.co/acvlab/FantasyWorld-Wan2.2-Fun-A14B-Control-Camera"><img src="./static/img/huggingface.svg" alt=""> Hugging Face</a>
+          <a href="https://modelscope.cn/models/amap_cvlab/FantasyWorld-Wan2.2-Fun-A14B-Control-Camera"><img src="./static/img/modelscope.svg" alt=""> ModelScope</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-
-  <style>
-    /* 新增Comparison部分样式 */
-    #new-carousel-container {
-      position: relative;
-      max-width: 1200px;
-      margin: 0 auto;
-
-    }
-
-    .new-layout-item {
-      display: none;
-    }
-
-    .new-layout-item.active {
-      display: block;
-    }
-
-    .new-layout-item {
-      background-color: #0a0a0a;
-      padding-top: 5px;
-    }
-
-    .dual-block {
-      background-color: #0a0a0a;
-    }
-
-    .top-content {
-      display: flex;
-      gap: 0px;
-      ;
-    }
-
-    .image-container {
-      flex: 0 0 300px;
-    }
-
-    .image-container img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-    }
-
-    .description-container {
-      flex: 1;
-      FantasyWorld: #030303;
-      padding: 20px;
-      border-radius: 8px;
-    }
-
-    .three-videos {
-      margin: 0;
-      background-color: #0a0a0a;
-    }
-
-    .bottom-text {
-      text-align: center;
-      margin-top: 10px;
-      font-weight: bold;
-      background-color: #0a0a0a;
-    }
-
-
-    /* 分页点样式 */
-    #new-pagination-dots {
-      text-align: center;
-      margin-top: 20px;
-    }
-
-    .new-dot {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #434343;
-      margin: 0 5px;
-      cursor: pointer;
-    }
-
-    .new-dot.active {
-      background: #ffffff;
-    }
-  </style>
-
-  <section class="is-light is-small">
-    <div class="hero-body">
-      <div class="container">
-        <div id="new-carousel-container" class="carousel-container">
-          <!-- 导航按钮 -->
-          <div class="new-layout-nav prev">❮</div>
-          <div class="new-layout-nav next">❯</div>
-
-          <!-- 第一页内容 -->
-          <div class="new-layout-item active">
-            <div class="three-videos">
-              <div class="video-row">
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/aether/video_1.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">AETHER</p>
-                </div>
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/voyager/video_1.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">Voyager</p>
-                </div>
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/uni3c/video_1.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">Uni3C</p>
-                </div>
-              </div>
-            </div>
-            <div class="dual-block">
-              <div class="video-row">
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain" class="idAnimator-video">
-                    <source src="./assets/wonderworld/video_1.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">WonderWorld</p>
-                </div>
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain" class="idAnimator-video">
-                    <source src="./assets/fantasyworld/video_1.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">FantasyWorld</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="new-layout-item">
-            <div class="three-videos">
-              <div class="video-row">
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/aether/pc_1.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">AETHER</p>
-                </div>
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/voyager/pc_1.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">Voyager</p>
-                </div>
-              </div>
-            </div>
-            <div class="three-videos">
-              <div class="video-row">
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/uni3c/pc_1.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">Uni3C</p>
-                </div>
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/fantasyworld/pc_1.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">FantasyWorld</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="new-layout-item">
-            <div class="three-videos">
-              <div class="video-row">
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/aether/video_3.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">AETHER</p>
-                </div>
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/voyager/video_3.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">Voyager</p>
-                </div>
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/uni3c/video_3.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">Uni3C</p>
-                </div>
-              </div>
-            </div>
-            <div class="dual-block">
-              <div class="video-row">
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain" class="idAnimator-video">
-                    <source src="./assets/wonderworld/video_2.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">WonderWorld</p>
-                </div>
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain" class="idAnimator-video">
-                    <source src="./assets/fantasyworld/video_3.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">FantasyWorld</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="new-layout-item">
-            <div class="three-videos">
-              <div class="video-row">
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/aether/pc_3.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">AETHER</p>
-                </div>
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/voyager/pc_3.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">Voyager</p>
-                </div>
-              </div>
-            </div>
-            <div class="three-videos">
-              <div class="video-row">
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/uni3c/pc_3.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">Uni3C</p>
-                </div>
-                <div class="video-item">
-                  <video autoplay controls muted loop playsinline style="object-fit: contain">
-                    <source src="./assets/fantasyworld/pc_3.mp4" type="video/mp4">
-                  </video>
-                  <p class="bottom-text">FantasyWorld</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- 可以添加更多new-layout-item作为其他比较案例 -->
-        </div>
-
-        <!-- 分页点 -->
-        <div id="new-pagination-dots"></div>
+    <section class="wrap section" id="BibTeX">
+      <div class="citation-head">
+        <h2>Citation</h2>
+        <button type="button" class="button" id="copy-citation"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
       </div>
-    </div>
-  </section>
-
-
-  <script>
-    // 初始化新的轮播组件
-    document.addEventListener("DOMContentLoaded", function () {
-      const newItems = document.querySelectorAll('.new-layout-item');
-      const newDotsContainer = document.getElementById('new-pagination-dots');
-      let currentNewIndex = 0;
-
-      // 创建分页点
-      newItems.forEach((_, index) => {
-        const dot = document.createElement('span');
-        dot.className = 'new-dot';
-        if (index === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => setNewSlide(index));
-        newDotsContainer.appendChild(dot);
-      });
-
-      const newDots = document.querySelectorAll('.new-dot');
-      const prevBtn = document.querySelector('.new-layout-nav.prev');
-      const nextBtn = document.querySelector('.new-layout-nav.next');
-
-      function setNewSlide(index) {
-        // 边界处理
-        if (index >= newItems.length) index = 0;
-        if (index < 0) index = newItems.length - 1;
-
-        // 更新显示状态
-        newItems.forEach(item => item.classList.remove('active'));
-        newItems[index].classList.add('active');
-
-        // 更新分页点
-        newDots.forEach(dot => dot.classList.remove('active'));
-        newDots[index].classList.add('active');
-
-        currentNewIndex = index;
-      }
-
-      // 添加导航事件
-      prevBtn.addEventListener('click', () => setNewSlide(currentNewIndex - 1));
-      nextBtn.addEventListener('click', () => setNewSlide(currentNewIndex + 1));
-    });
-  </script>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-
-      const items = document.querySelectorAll('.carousel-item');
-      const paginationDotsContainer = document.getElementById('pagination-dots');
-
-
-      items.forEach((_, index) => {
-        const dot = document.createElement('span');
-        dot.classList.add('dot');
-        if (index === 0) {
-          dot.classList.add('active');
-        }
-        dot.addEventListener('click', () => {
-          currentSlide = index;
-          showSlide(currentSlide);
-        });
-        paginationDotsContainer.appendChild(dot);
-      });
-
-      const dots = document.querySelectorAll('#pagination-dots .dot');
-
-      let currentSlide = 0;
-
-      function showSlide(index) {
-
-        if (index >= items.length) {
-          currentSlide = 0;
-        } else if (index < 0) {
-          currentSlide = items.length - 1;
-        } else {
-          currentSlide = index;
-        }
-
-
-        items.forEach((item, i) => {
-          item.classList.remove('active');
-          if (i === currentSlide) {
-            item.classList.add('active');
-          }
-        });
-
-
-        dots.forEach((dot, i) => {
-          dot.classList.remove('active');
-          if (i === currentSlide) {
-            dot.classList.add('active');
-          }
-        });
-      }
-
-      function nextSlide() {
-        showSlide(currentSlide + 1);
-      }
-
-      function prevSlide() {
-        showSlide(currentSlide - 1);
-      }
-
-
-      document.querySelector('.layout-nav.prev').addEventListener('click', prevSlide);
-      document.querySelector('.layout-nav.next').addEventListener('click', nextSlide);
-
-
-      showSlide(currentSlide);
-
-
-      const newItems = document.querySelectorAll('.new-layout-item');
-      const newPaginationDotsContainer = document.getElementById('new-pagination-dots');
-
-
-      newItems.forEach((_, index) => {
-        const newDot = document.createElement('span');
-        newDot.classList.add('new-dot');
-        if (index === 0) {
-          newDot.classList.add('active');
-        }
-        newDot.addEventListener('click', () => {
-          currentNewSlide = index;
-          showNewSlide(currentNewSlide);
-        });
-        newPaginationDotsContainer.appendChild(newDot);
-      });
-
-      const newDots = document.querySelectorAll('#new-pagination-dots .new-dot');
-
-      let currentNewSlide = 0;
-
-      function showNewSlide(index) {
-
-        if (index >= newItems.length) {
-          currentNewSlide = 0;
-        } else if (index < 0) {
-          currentNewSlide = newItems.length - 1;
-        } else {
-          currentNewSlide = index;
-        }
-
-
-        newItems.forEach((item, i) => {
-          item.classList.remove('active');
-          if (i === currentNewSlide) {
-            item.classList.add('active');
-          }
-        });
-
-
-        newDots.forEach((newDot, i) => {
-          newDot.classList.remove('active');
-          if (i === currentNewSlide) {
-            newDot.classList.add('active');
-          }
-        });
-      }
-
-      function nextNewSlide() {
-        showNewSlide(currentNewSlide + 1);
-      }
-
-      function prevNewSlide() {
-        showNewSlide(currentNewSlide - 1);
-      }
-
-
-      document.querySelector('.new-layout-nav.prev').addEventListener('click', prevNewSlide);
-      document.querySelector('.new-layout-nav.next').addEventListener('click', nextNewSlide);
-
-
-      showNewSlide(currentNewSlide);
-    });
-
-  </script>
-
-
-  <style>
-    #results-carousel2 {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
-
-    .prompt-wrap2 {
-      width: 25%;
-      /* 设置每个视频占总宽度的32%，以确保每行显示3个 */
-      margin-bottom: 1rem;
-      /* 设置每行视频之间的间距 */
-    }
-
-    video {
-      width: 100%;
-      /* 视频占满父容器的宽度 */
-      height: auto;
-      /* 保持视频的原始比例 */
-    }
-  </style>
-
-  <section class="section">
-    <div class="hero-body">
-      <div class="container is-max-desktop section-title-tight">
-        <h2 class="title is-3">Our Results on Large Viewpoint Variations</h2>
-        <p> FantasyWorld maintains multi-view consistency across significant viewpoint variations (e.g., 180-degree
-          rotations).
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- <div class="container" style="max-width: 60%;"> -->
-
-  <div class="hero-body section-body-tight">
-    <div class="container container-wide">
-      <!-- <video poster="" autoplay controls muted loop playsinline> -->
-      <!-- <source src="./static/magic_human_video/long_video/case1.mp4" -->
-      <!-- type="video/mp4"> -->
-      <!-- </video> -->
-      <!-- <h3 class="title is-4"></h3>  -->
-      <div id="results-carousel2" class="results-carousel2 results-offset-tight">
-        <div class="prompt-wrap2">
-          <!-- <video poster="" controls muted loop playsinline> -->
-          <video poster="" autoplay controls muted loop playsinline>
-            <source src="./assets/fantasyworld/large_camera_motion/depth.mp4" type="video/mp4">
-          </video>
-          <div class="prompt"></div>
-        </div>
-        <div class="prompt-wrap2">
-          <!-- <video poster="" controls muted loop playsinline> -->
-          <video poster="" autoplay controls muted loop playsinline>
-            <source src="./assets/fantasyworld/large_camera_motion/depth (1).mp4" type="video/mp4">
-          </video>
-          <div class="prompt"></div>
-        </div>
-        <div class="prompt-wrap2">
-          <!-- <video poster="" controls muted loop playsinline> -->
-          <video poster="" autoplay controls muted loop playsinline>
-            <source src="./assets/fantasyworld/large_camera_motion/depth (2).mp4" type="video/mp4">
-          </video>
-          <div class="prompt"></div>
-        </div>
-        <div class="prompt-wrap2">
-          <!-- <video poster="" controls muted loop playsinline> -->
-          <video poster="" autoplay controls muted loop playsinline>
-            <source src="./assets/fantasyworld/large_camera_motion/depth (3).mp4" type="video/mp4">
-          </video>
-          <div class="prompt"></div>
-        </div>
-        <div class="prompt-wrap2">
-          <!-- <video poster="" controls muted loop playsinline> -->
-          <video poster="" autoplay controls muted loop playsinline>
-            <source src="./assets/fantasyworld/large_camera_motion/depth (4).mp4" type="video/mp4">
-          </video>
-          <div class="prompt"></div>
-        </div>
-        <div class="prompt-wrap2">
-          <!-- <video poster="" controls muted loop playsinline> -->
-          <video poster="" autoplay controls muted loop playsinline>
-            <source src="./assets/fantasyworld/large_camera_motion/depth (5).mp4" type="video/mp4">
-          </video>
-          <div class="prompt"></div>
-        </div>
-        <div class="prompt-wrap2">
-          <!-- <video poster="" controls muted loop playsinline> -->
-          <video poster="" autoplay controls muted loop playsinline>
-            <source src="./assets/fantasyworld/large_camera_motion/depth (6).mp4" type="video/mp4">
-          </video>
-          <div class="prompt"></div>
-        </div>
-        <div class="prompt-wrap2">
-          <!-- <video poster="" controls muted loop playsinline> -->
-          <video poster="" autoplay controls muted loop playsinline>
-            <source src="./assets/fantasyworld/large_camera_motion/depth (7).mp4" type="video/mp4">
-          </video>
-          <div class="prompt"></div>
-        </div>
-
-      </div>
-    </div>
-
-
-  </div>
-  </div>
-  </section>
-
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@inproceedings{
-    dai2025fantasyworld,
-    title={FantasyWorld: Geometry-Consistent World Modeling via Unified Video and 3D Prediction},
-    author={Yixiang Dai and Fan Jiang and Chiyu Wang and Mu Xu and Yonggang Qi},
-    booktitle={The Fourteenth International Conference on Learning Representations},
-    year={2026},
-    url={https://openreview.net/forum?id=3q9vHEqsNx}
+      <pre><code>@inproceedings{dai2025fantasyworld,
+  title={FantasyWorld: Geometry-Consistent World Modeling via Unified Video and 3D Prediction},
+  author={Yixiang Dai and Fan Jiang and Chiyu Wang and Mu Xu and Yonggang Qi},
+  booktitle={The Fourteenth International Conference on Learning Representations},
+  year={2026},
+  url={https://openreview.net/forum?id=3q9vHEqsNx}
 }</code></pre>
+      <div class="references">
+        <a href="https://openreview.net/forum?id=3q9vHEqsNx">OpenReview</a>
+        <a href="https://arxiv.org/abs/2509.21657">arXiv</a>
+        <a href="https://www.youtube.com/watch?v=_gLKZL5ytEo">YouTube</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://fantasy-amap.github.io/" class="text-link">More research from Fantasy AIGC <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="player-head">
+      <h2 id="player-title">FantasyWorld</h2>
+      <label hidden>Quality <select aria-label="Quality"></select></label>
+      <button type="button" class="close-dialog" aria-label="Close video" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
-  </section>
-
-  <script src="./static/js/more-research.js"></script>
-  <script>
-    loadMoreResearchDropdown({
-      mountId: "moreResearchDropdown",
-      jsonUrl: "https://raw.githubusercontent.com/Fantasy-AMAP/.github/refs/heads/main/profile/research.json"
-    });
-  </script>
+    <video controls playsinline preload="none"></video>
+    <p class="status" role="status"></p>
+  </dialog>
+  <dialog id="diagram" aria-labelledby="diagram-title">
+    <div class="player-head">
+      <h2 id="diagram-title">Model architecture</h2>
+      <button type="button" id="diagram-zoom">Actual size</button>
+      <button type="button" class="close-dialog" aria-label="Close diagram" autofocus>
+        <svg aria-hidden="true"><use href="#close"/></svg>
+      </button>
+    </div>
+    <div class="diagram-view" tabindex="0" role="region" aria-label="Architecture diagram">
+      <img src="./assets/overview.png" loading="lazy" width="2220" height="1338" alt="FantasyWorld pipeline and the two branches of the Integrated Reconstruction and Generation block.">
+    </div>
+  </dialog>
 </body>
-
 </html>
