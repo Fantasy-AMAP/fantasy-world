@@ -10,9 +10,9 @@
 [![ModelScope](https://img.shields.io/badge/👾%20ModelScope-Wan2.1-624AFF)](https://modelscope.cn/amap_cvlab/FantasyWorld-Wan2.1-I2V-14B-480P)
 [![ModelScope](https://img.shields.io/badge/👾%20ModelScope-Wan2.2-624AFF)](https://modelscope.cn/amap_cvlab/FantasyWorld-Wan2.2-Fun-A14B-Control-Camera)
 
-> **Follow-up work** · [**ABot-World-0.5**](https://amap-cvlab.github.io/ABot-World/) lets you steer a generated world with the keyboard and introduce events through text prompts in real time. [Try Iris](https://abot-world.amap.com/) · [Technical report](https://arxiv.org/abs/2612.05986) · [Code](https://github.com/amap-cvlab/ABot-World)
+> **📣 Try Our New Work** · [**ABot-World-0.5**](https://amap-cvlab.github.io/ABot-World/) lets you steer a generated world with the keyboard and introduce events through text prompts in real time. [Try Iris](https://abot-world.amap.com/) · [Technical report](https://arxiv.org/abs/2612.05986) · [Code](https://github.com/amap-cvlab/ABot-World)
 
-## 🔥🔥🔥 Latest News
+## Latest News
 - 👋 Feb, 2026: We release the code and model weights of FantasyWorld.
 - 🏛 Jan, 2026: FantasyWorld is accepted by **ICLR 2026**.
 - 🎉 Dec, 2025: FantasyWorld ranked **1st** on the [WorldScore](https://huggingface.co/spaces/Howieeeee/WorldScore_Leaderboard) Leaderboard (by Stanford Prof. Fei-Fei Li's Team), validating our approach against global state-of-the-art models.
