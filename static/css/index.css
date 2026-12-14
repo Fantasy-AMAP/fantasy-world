@@ -67,8 +67,8 @@ nav { gap: clamp(20px, 2.8vw, 46px); color: var(--soft); font-size: .93rem; font
 }
 .intro { position: relative; z-index: 1; padding-bottom: 2%; pointer-events: none; }
 .intro a, .intro button { pointer-events: auto; }
-.venue { display: inline-flex; align-items: center; color: var(--aqua); font-weight: 700; gap: 13px; letter-spacing: .016em; }
-.venue::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+.venue { display: inline-flex; align-items: center; color: var(--aqua); font-weight: 700; gap: .65em; letter-spacing: .016em; }
+.venue svg { width: 2em; height: 1.5em; }
 h1, h2, h3 { line-height: 1.1; font-weight: 650; letter-spacing: -.046em; }
 h1 {
   margin: 16px 0 24px -.055em;
@@ -326,7 +326,6 @@ footer { margin-top: 80px; padding-block: 32px 46px; border-top: 1px solid var(-
   .intro { padding: 0; }
   h1 { font-size: min(12.6vw, 5rem); margin: 10px auto 16px; }
   .intro p { font-size: clamp(.94rem, 4.1vw, 1.27rem); }
-  .venue::before { display: none; }
   .actions { justify-content: center; margin: 26px 0 0; }
   .follow-up { margin: 24px auto 0; }
   .projection { width: min(105%, 580px); position: relative; inset: auto; transform: none; margin: 18px auto 38px; align-self: center; margin-inline: -2.5%; }
