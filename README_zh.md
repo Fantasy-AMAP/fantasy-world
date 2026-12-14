@@ -11,6 +11,7 @@
 [![ModelScope](https://img.shields.io/badge/ModelScope-Wan2.1-624AFF)](https://modelscope.cn/amap_cvlab/FantasyWorld-Wan2.1-I2V-14B-480P)
 [![ModelScope](https://img.shields.io/badge/ModelScope-Wan2.2-624AFF)](https://modelscope.cn/amap_cvlab/FantasyWorld-Wan2.2-Fun-A14B-Control-Camera)
 
+> **后续作品** · 在 [**ABot-World-0.5**](https://amap-cvlab.github.io/ABot-World/) 中，你可以用键盘控制角色移动，同时用文字提示实时触发新事件。[体验 Iris](https://abot-world.amap.com/) · [技术报告](https://arxiv.org/abs/2612.05986) · [代码](https://github.com/amap-cvlab/ABot-World)
 
 ## 🔥🔥🔥 最新动态
 - 👋 2026年2月：我们正式发布了 FantasyWorld 的代码和模型权重。
